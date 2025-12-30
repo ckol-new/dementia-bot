@@ -1,23 +1,28 @@
 import numpy as np
 from Author import Author
 
+# serialize list of np array
+
 class EmbeddedComment:
     def __init__(self, url, author, date, content):
         self.url = url
         self.author = author
         self.date = date
-        self.content = content # np array
+        self.content = content# np array
 
     def to_dict(self):
         return {
             'url': self.url,
             'author': self.author.to_dict(),
             'date': self.date,
-            'content': {
-                '__np_array': True,
-                'dtype': str(self.content.dtype),
-                'vector': self.content.tolist()
-            }
+            'content': [
+                {
+                    '__np_array': True,
+                    'dtype': str(sentence.dtype),
+                    'vector': sentence.tolist()
+                } for sentence in self.content
+            ]
+            
         }
 
     @classmethod
@@ -26,14 +31,22 @@ class EmbeddedComment:
         author = Author.from_dict(data['author'])
         date = data['date']
         content_dict = data['content']
-        dtype = np.dtype(content_dict['dtype'])
-        npvector = np.array(content_dict['vector'], dtype=dtype)
+        content_arr = list(content_dict)
+
+        content = []
+        for sentence_dict in content_arr:
+            dtype = np.dtype(sentence_dict['dtype'])
+            vector_dict = sentence_dict['vector']
+            vector_list = list(vector_dict)
+            np_vector = np.array(vector_list, dtype=dtype)
+            content.append(np_vector)
+
 
         return cls(
             url=url,
             author=author,
             date=date,
-            content=npvector
+            content=content
         )
 
     def __eq__(self, other):
