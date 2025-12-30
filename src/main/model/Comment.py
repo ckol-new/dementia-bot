@@ -1,3 +1,5 @@
+from .Author import Author
+
 class Comment:
     def __init__(self, url, author, date, content):
         self.url = url
@@ -8,7 +10,7 @@ class Comment:
     def to_dict(self):
         return {
             'url': self.url,
-            'author': self.author,
+            'author': self.author.to_dict(),
             'date': self.date,
             'content': self.content
         }
@@ -16,7 +18,8 @@ class Comment:
     @classmethod
     def from_dict(cls, data):
         url = data['url']
-        author = data['author ']
+        author_dict = data['author ']
+        author = Author.from_dict(author_dict)
         date = data['date']
         content = data['content']
 

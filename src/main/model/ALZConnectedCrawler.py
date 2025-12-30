@@ -1,5 +1,5 @@
-from util.ADZConnectedScraper import request_page
-from util.ADZConnectedScraper import crawl_page
+from util.ALZConnectedScraper import request_page
+from util.ALZConnectedScraper import crawl_page
 
 class ALZConnectedCrawler:
     def __init__(self, seed_path, crawl_output_path, seeds=[], crawl_output=set()):
