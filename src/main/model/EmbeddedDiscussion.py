@@ -1,6 +1,6 @@
 import numpy as np
-from EmbeddedComment import EmbeddedComment
-from Author import Author
+from .EmbeddedComment import EmbeddedComment
+from .Author import Author
 
 class EmbeddedDiscussion:
     def __init__(self, url, id, title, author, date, content, comments=[]):
@@ -27,8 +27,8 @@ class EmbeddedDiscussion:
                 [
                     {
                     '__nd_array': True,
-                    'dtype': str(self.sentence.dtype),
-                    'vector': self.sentence.tolist()
+                    'dtype': str(sentence.dtype),
+                    'vector': sentence.tolist()
                     } for sentence in self.content
                 ],
             'comments': [comment.to_dict() for comment in self.comments]

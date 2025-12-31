@@ -1,5 +1,5 @@
 import numpy as np
-from Author import Author
+from .Author import Author
 
 # serialize list of np array
 

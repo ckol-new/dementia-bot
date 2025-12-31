@@ -9,11 +9,10 @@ class ALZConnectedCrawler:
         self.crawl_output_path = crawl_output_path
 
     # creates seed txt file, of every page of discussion to scrape from
-    def create_seed(self, url_base, num_pages, seed_path=None):
+    def create_seed(self, url_base, num_pages, seed_path=None, start=2):
         # set seed path
         if not seed_path:
             seed_path = self.seed_path
-
 
         with open(seed_path, 'w') as f:
             # write first page
@@ -21,7 +20,7 @@ class ALZConnectedCrawler:
             f.write('\n')
 
             # loop
-            for page in range(2, num_pages + 1):
+            for page in range(start, num_pages + 1):
                 f.write(url_base + "/p" + str(page))
                 f.write('\n')
 
@@ -62,8 +61,8 @@ class ALZConnectedCrawler:
                 f.write('\n')
 
     # main crawl function abstracts all crawling
-    def main_crawl(self, url_base, num_pages, seed_path=None, out_path=None):
-        self.create_seed(url_base, num_pages)
+    def main_crawl(self, url_base, num_pages, seed_path=None, out_path=None, start_p=2):
+        self.create_seed(url_base, num_pages,start_p)
         self.read_seeds()
         self.crawl()
         self.save_crawl()

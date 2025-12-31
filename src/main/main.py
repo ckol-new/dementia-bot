@@ -1,3 +1,4 @@
+from util.Encoder import encode
 from model.ALZConnectedCrawler import ALZConnectedCrawler
 from util.ALZConnectedScraper import ALZScraper
 import sys
@@ -11,12 +12,17 @@ def test():
     num = 1
     crawler.main_crawl(url_base, num)
 
-def main():
-    input_path= r'C:\Users\wslam\Everything\health_city_lab\dementia-bot-v2\src\data\crawler_output\ADZConnected\early_onset_output.json'
-    output_path = r'C:\Users\wslam\Everything\health_city_lab\dementia-bot-v2\src\data\scraper_output\ADZConnected\scraped_early_onset_output.jsonl'
+def test2():
+    input_path= r'C:\Users\wslam\Everything\health_city_lab\dementia-bot-v2\src\data\crawler_output\ADZConnected\crawler_output_caregiver_general_p1-100.jsonl'
+    output_path = r'C:\Users\wslam\Everything\health_city_lab\dementia-bot-v2\src\data\scraper_output\ADZConnected\scraped_caregiver_general_p1-100.jsonl'
 
     ALZScraper.scrape(input_path, output_path)
-    
+
+def main():
+    test2()
+
+
+
 
 
 
